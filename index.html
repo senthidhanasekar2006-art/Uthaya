@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Air Quality Live Dashboard</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.card{
+background:#1e293b;
+width:400px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+}
+
+.value{
+font-size:50px;
+margin:20px;
+}
+
+.good{color:#22c55e;}
+.moderate{color:#facc15;}
+.bad{color:#ef4444;}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌫 Air Quality Live Monitor</h1>
+
+<div class="card">
+
+<h2>MQ135 Sensor Value</h2>
+
+<div id="airValue" class="value">--</div>
+
+<div id="status">Waiting for data...</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+
+// Firebase config (replace later)
+var firebaseConfig = {
+apiKey: "API_KEY",
+authDomain: "PROJECT.firebaseapp.com",
+databaseURL: "https://PROJECT.firebaseio.com",
+projectId: "PROJECT",
+};
+
+firebase.initializeApp(firebaseConfig);
+
+var db = firebase.database().ref("air_quality");
+
+db.on("value", function(snapshot){
+
+let value = snapshot.val();
+
+document.getElementById("airValue").innerText=value;
+
+let status=document.getElementById("status");
+
+if(value<400){
+status.innerHTML="Air Quality GOOD";
+status.className="good";
+}
+
+else if(value<800){
+status.innerHTML="Air Quality MODERATE";
+status.className="moderate";
+}
+
+else{
+status.innerHTML="Air Quality POOR ⚠️";
+status.className="bad";
+}
+
+});
+
+</script>
+
+</body>
+</html>
